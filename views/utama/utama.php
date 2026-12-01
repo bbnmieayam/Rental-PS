@@ -52,7 +52,7 @@
         <div class="kartu_ruangan">
            <img src="assets/img/nasgor.jpg">
            <h3>Pesan Makan</h3>
-           <p>Main sambil sepuasnya, makan sekenyangnya.</p>
+           <p>Main sepuasnya, makan sekenyangnya.</p>
         </div>
     </div>
 </section>
