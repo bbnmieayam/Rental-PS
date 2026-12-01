@@ -2,6 +2,11 @@
     <h2>Dashboard Admin</h2>
     <p>Halo, <?= htmlspecialchars($_SESSION['nama_lengkap']) ?>.</p>
 
+    <div class="aksi_cepat">
+        <a href="index.php?halaman=transaksi_tambah" class="tombol tombol_utama">+ Tambah Transaksi</a>
+        <a href="index.php?halaman=ruangan_tambah" class="tombol tombol_garis">+ Tambah Ruangan</a>
+    </div>
+
     <div class="kotak_statistik">
         <div class="kartu_statistik">
             <span>Total Ruangan</span>
@@ -23,5 +28,37 @@
             <span>Pendapatan (Lunas)</span>
             <strong>Rp <?= number_format($pendapatan, 0, ',', '.') ?></strong>
         </div>
+    </div>
+
+    <div class="bagian_dashboard">
+        <div class="kepala_halaman">
+            <h3>Transaksi Terbaru</h3>
+            <a href="index.php?halaman=transaksi" class="tombol tombol_garis">Lihat Semua</a>
+        </div>
+
+        <?php if (count($transaksi_terbaru) == 0) { ?>
+            <p>Belum ada transaksi.</p>
+        <?php } else { ?>
+            <div class="bungkus_tabel">
+            <table class="tabel">
+                <tr>
+                    <th>Pelanggan</th>
+                    <th>Ruangan</th>
+                    <th>Waktu Mulai</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+                <?php foreach ($transaksi_terbaru as $baris) { ?>
+                <tr>
+                    <td><?= htmlspecialchars($baris['nama_pelanggan']) ?></td>
+                    <td><?= htmlspecialchars($baris['nama_ruangan']) ?></td>
+                    <td><?= date('d/m/Y H:i', strtotime($baris['waktu_mulai'])) ?></td>
+                    <td>Rp <?= number_format($baris['total_biaya'], 0, ',', '.') ?></td>
+                    <td><span class="status <?= $baris['status'] ?>"><?= htmlspecialchars($baris['status']) ?></span></td>
+                </tr>
+                <?php } ?>
+            </table>
+            </div>
+        <?php } ?>
     </div>
 </div>

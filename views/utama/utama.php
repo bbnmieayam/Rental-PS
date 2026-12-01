@@ -35,16 +35,25 @@
 
     <div class="kotak_ruangan">
         <div class="kartu_ruangan">
-           
+           <img src="assets/img/Ruangan.jpg"> 
+           <h3>Ruangan nyaman</h3>
+           <p>Pilih konsol, lalu gaskan main sepuasnya.</p>
         </div>
         <div class="kartu_ruangan">
-           
+           <img src="assets/img/PS.jpg">
+           <h3>Tersedia PS 4 dan PS 5</h3>
+           <p>Main di PS4 atau PS5, banyak game yang tersedia, Main sepuasnya.</p>
         </div>
         <div class="kartu_ruangan">
-           
+           <img src="assets/img/harga.jpg">
+           <h3>Harga terjangkau</h3>
+           <p>Harga yang kompetitif untuk layanan rental yang terbaik.</p>
         </div>
         <div class="kartu_ruangan">
-           
+           <img src="assets/img/nasgor.jpg">
+           <h3>Pesan Makan</h3>
+           <p>Main sambil sepuasnya, makan sekenyangnya.</p>
+        </div>
     </div>
 </section>
 

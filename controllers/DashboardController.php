@@ -8,6 +8,7 @@ function dashboard() {
     $total_transaksi  = hitung_semua_transaksi();
     $jumlah_dipesan   = hitung_transaksi_status('dipesan');
     $pendapatan       = hitung_pendapatan();
+    $transaksi_terbaru = array_slice(ambil_semua_transaksi(), 0, 5);
 
     require 'views/layout/header.php';
     require 'views/admin/dashboard.php';
