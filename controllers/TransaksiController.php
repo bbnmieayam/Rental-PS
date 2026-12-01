@@ -38,7 +38,6 @@ function transaksi_tambah() {
             simpan_transaksi($id_ruangan_lama, $_SESSION['id_pengguna'], $nama_pelanggan_lama,
                              $nomor_hp_lama, 'kasir', $waktu_mulai, $waktu_selesai,
                              $durasi_jam_lama, $total_biaya);
-            perbarui_status_ruangan($id_ruangan_lama);
 
             atur_pesan('sukses', 'Transaksi berhasil ditambahkan.');
             pindah('transaksi');
@@ -121,7 +120,6 @@ function transaksi_hapus() {
         atur_pesan('gagal', 'Transaksi tidak ditemukan.');
     } else {
         hapus_transaksi($id_transaksi);
-        perbarui_status_ruangan($transaksi['id_ruangan']);
         atur_pesan('sukses', 'Transaksi berhasil dihapus.');
     }
     pindah('transaksi');
@@ -142,7 +140,6 @@ function ubah_status_dari_form($status_baru, $pesan_sukses) {
         atur_pesan('gagal', 'Hanya transaksi berstatus dipesan yang bisa diproses.');
     } else {
         ubah_status_transaksi($id_transaksi, $status_baru);
-        perbarui_status_ruangan($transaksi['id_ruangan']);
         atur_pesan('sukses', $pesan_sukses);
     }
     pindah('transaksi');

@@ -5,6 +5,10 @@ require_once 'models/Transaksi.php';
 function ruangan_daftar() {
     $daftar_ruangan = ambil_semua_ruangan();
 
+    foreach ($daftar_ruangan as $i => $r) {
+    $daftar_ruangan[$i]['pemakaian'] = ambil_pemakaian_sekarang($r['id_ruangan']);
+    }
+
     require 'views/layout/header.php';
     require 'views/admin/ruangan/daftar.php';
     require 'views/layout/footer.php';

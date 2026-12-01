@@ -98,18 +98,24 @@ function hapus_transaksi($id_transaksi) {
     $stmt->execute([$id_transaksi]);
 }
 
-function perbarui_status_ruangan($id_ruangan) {
+
+
+function ambil_pemakaian_sekarang($id_ruangan) {
     global $koneksi;
-    $stmt = $koneksi->prepare("SELECT COUNT(*) FROM transaksi WHERE id_ruangan = ? AND status = 'dipesan'");
-    $stmt->execute([$id_ruangan]);
+    $sekarang = date('Y-m-d H:i:s');
+    $stmt = $koneksi->prepare("SELECT waktu_mulai, waktu_selesai FROM transaksi
+        WHERE id_ruangan = ? AND status <> 'batal' AND waktu_mulai <= ? AND waktu_selesai > ?
+        LIMIT 1");
+    $stmt->execute([$id_ruangan, $sekarang, $sekarang]);
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
 
-    if ($stmt->fetchColumn() > 0) {
-        $status_baru = 'tidak tersedia';
-    } else {
-        $status_baru = 'tersedia';
-    }
-
-    $stmt = $koneksi->prepare("UPDATE ruangan_ps SET status = ? WHERE id_ruangan = ?");
-    $stmt->execute([$status_baru, $id_ruangan]);
+function ambil_jadwal_ruangan($id_ruangan) {
+    global $koneksi;
+    $stmt = $koneksi->prepare("SELECT waktu_mulai, waktu_selesai FROM transaksi
+        WHERE id_ruangan = ? AND status <> 'batal' AND waktu_selesai > ?
+        ORDER BY waktu_mulai LIMIT 20");
+    $stmt->execute([$id_ruangan, date('Y-m-d H:i:s')]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 

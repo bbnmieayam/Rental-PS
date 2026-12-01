@@ -33,7 +33,6 @@ function booking() {
             simpan_transaksi($id_ruangan_lama, $_SESSION['id_pengguna'], $nama_pelanggan_lama,
                              $nomor_hp_lama, 'booking', $waktu_mulai, $waktu_selesai,
                              $durasi_jam_lama, $total_biaya);
-            perbarui_status_ruangan($id_ruangan_lama);
 
             atur_pesan('sukses', 'Booking berhasil. Total biaya Rp ' . number_format($total_biaya, 0, ',', '.'));
             pindah('riwayat');
@@ -66,7 +65,6 @@ function riwayat_batal() {
 
     if ($transaksi && $transaksi['id_pengguna'] == $_SESSION['id_pengguna'] && $transaksi['status'] == 'dipesan') {
         ubah_status_transaksi($id_transaksi, 'batal');
-        perbarui_status_ruangan($transaksi['id_ruangan']);
         atur_pesan('sukses', 'Booking berhasil dibatalkan.');
     } else {
         atur_pesan('gagal', 'Booking ini tidak bisa dibatalkan.');

@@ -18,7 +18,15 @@
             <td><?= htmlspecialchars($r['nama_ruangan']) ?></td>
             <td><?= htmlspecialchars($r['jenis_konsol']) ?></td>
             <td>Rp <?= number_format($r['harga_per_jam'], 0, ',', '.') ?></td>
-            <td><?= htmlspecialchars($r['status']) ?></td>
+            <<td>
+                <?php if ($r['status'] != 'tersedia') { ?>
+                    tidak tersedia (perawatan)
+                <?php } elseif ($r['pemakaian']) { ?>
+                    sedang dipakai sampai <?= date('H:i', strtotime($r['pemakaian']['waktu_selesai'])) ?>
+                <?php } else { ?>
+                     tersedia
+                <?php } ?>
+            </td>
             <td>
                 <a href="index.php?halaman=ruangan_edit&id=<?= $r['id_ruangan'] ?>" class="tombol">Edit</a>
                 <form method="POST" action="index.php?halaman=ruangan_hapus" style="display:inline"

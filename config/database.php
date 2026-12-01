@@ -1,4 +1,6 @@
 <?php
+date_default_timezone_set('Asia/Jakarta');
+
 $server        = "localhost";
 $nama_database = "rentalps_db";
 $nama_pengguna = "root";
