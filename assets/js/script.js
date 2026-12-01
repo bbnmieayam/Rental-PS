@@ -161,11 +161,28 @@
         });
     }
 
+    // Navbar halaman utama menjadi transparan saat di-scroll
+    function aturNavbarGulir() {
+        var navbar = document.querySelector('.navbar');
+
+        if (!navbar) {
+            return;
+        }
+
+        function perbarui() {
+            navbar.classList.toggle('menggulir', window.scrollY > 20);
+        }
+
+        window.addEventListener('scroll', perbarui);
+        perbarui();
+    }
+
 
     function jalankan() {
         aturSandi();
         aturFilterRuangan();
         aturKirimSekali();
+        aturNavbarGulir();
     }
 
     if (document.readyState === 'loading') {
