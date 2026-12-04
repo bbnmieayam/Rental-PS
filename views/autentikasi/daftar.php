@@ -1,5 +1,5 @@
 <div class="kartu_form">
-    <h2>Daftar Akun</h2>
+    <h2 id="judul_modal">Daftar akun</h2>
     <p class="keterangan_form">Buat akun untuk mulai booking.</p>
 
     <form method="POST" action="index.php?halaman=daftar">

@@ -1,20 +1,20 @@
 <div class="isi_halaman">
     <div class="kepala_halaman">
-        <h2>Daftar Transaksi</h2>
-        <a href="index.php?halaman=transaksi_tambah" class="tombol tombol_utama">+ Tambah Transaksi</a>
+        <h2>Daftar transaksi</h2>
+        <a href="index.php?halaman=transaksi_tambah" class="tombol tombol_utama">Tambah transaksi</a>
     </div>
 
     <?php if (count($daftar_transaksi) == 0) { ?>
-        <p>Belum ada transaksi.</p>
+        <p class="kosong">Belum ada transaksi.</p>
     <?php } else { ?>
         <div class="bungkus_tabel">
-        <table class="tabel">
+        <table class="tabel tabel_lebar">
             <tr>
                 <th>No</th>
                 <th>Pelanggan</th>
                 <th>Ruangan</th>
                 <th>Waktu</th>
-                <th>Total</th>
+                <th class="angka">Total</th>
                 <th>Sumber</th>
                 <th>Status</th>
                 <th>Aksi</th>
@@ -32,9 +32,9 @@
                     <?= date('d/m/Y H:i', strtotime($baris['waktu_mulai'])) ?><br>
                     <small>s.d. <?= date('d/m/Y H:i', strtotime($baris['waktu_selesai'])) ?></small>
                 </td>
-                <td>Rp <?= number_format($baris['total_biaya'], 0, ',', '.') ?></td>
-                <td><?= htmlspecialchars($baris['sumber']) ?></td>
-                <td><span class="status <?= $baris['status'] ?>"><?= htmlspecialchars($baris['status']) ?></span></td>
+                <td class="angka">Rp <?= number_format($baris['total_biaya'], 0, ',', '.') ?></td>
+                <td><?= htmlspecialchars(ucfirst($baris['sumber'])) ?></td>
+                <td><span class="status <?= $baris['status'] ?>"><?= htmlspecialchars(ucfirst($baris['status'])) ?></span></td>
                 <td>
                     <div class="baris_aksi">
                         <?php if ($baris['status'] == 'dipesan') { ?>

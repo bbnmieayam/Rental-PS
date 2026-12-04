@@ -1,5 +1,5 @@
 <div class="kartu_form">
-    <h2>Edit Ruangan</h2>
+    <h2>Edit ruangan</h2>
 
     <form method="POST" action="index.php?halaman=ruangan_edit&id=<?= $id_ruangan ?>">
         <div class="kelompok_input">
@@ -25,8 +25,8 @@
         <div class="kelompok_input">
             <label for="status">Status</label>
             <select id="status" name="status">
-                <option value="tersedia" <?php if ($status == 'tersedia') echo 'selected'; ?>>tersedia</option>
-                <option value="tidak tersedia" <?php if ($status == 'tidak tersedia') echo 'selected'; ?>>tidak tersedia</option>
+                <option value="tersedia" <?php if ($status == 'tersedia') echo 'selected'; ?>>Tersedia</option>
+                <option value="tidak tersedia" <?php if ($status == 'tidak tersedia') echo 'selected'; ?>>Tidak tersedia</option>
             </select>
         </div>
 

@@ -1,6 +1,6 @@
 <div class="kartu_form">
-    <h2>Login</h2>
-    <p class="keterangan_form">Masuk ke akun anda</p>
+    <h2 id="judul_modal">Login</h2>
+    <p class="keterangan_form">Masuk ke akun kamu.</p>
 
     <form method="POST" action="index.php?halaman=login">
         <div class="kelompok_input">

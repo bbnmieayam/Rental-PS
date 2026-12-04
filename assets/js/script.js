@@ -48,7 +48,7 @@
     }
 
 
-    // Tombol filter (Semua, PS4, PS5, Tersedia) untuk kartu ruangan
+    // Tombol filter (Semua, PS4, PS5, Tersedia) untuk daftar ruangan
     function aturFilterRuangan() {
         document.querySelectorAll('.kotak_ruangan').forEach(function (kotak) {
             var daftarKartu = kotak.querySelectorAll('.kartu_ruangan');
@@ -66,8 +66,11 @@
 
             var baris = document.createElement('div');
             baris.className = 'filter_ruangan';
+            baris.setAttribute('role', 'group');
+            baris.setAttribute('aria-label', 'Filter ruangan');
 
             var kosong = document.createElement('p');
+            kosong.className = 'kosong';
             kosong.textContent = 'Tidak ada ruangan yang cocok.';
             kosong.hidden = true;
 
@@ -90,30 +93,25 @@
 
                 daftarKartu.forEach(function (kartu) {
                     var cocok = true;
-                    var konsol = kartu.querySelector('p').textContent.trim().toUpperCase();
+                    var konsol = kartu.getAttribute('data-konsol') || '';
 
                     if (nilai === 'tersedia') {
                         cocok = kartu.querySelector('.status.tersedia') !== null;
                     } else if (nilai !== 'semua') {
-                        cocok = (konsol === nilai);
+                        cocok = (konsol.trim().toUpperCase() === nilai);
                     }
 
+                    kartu.hidden = !cocok;
+
                     if (cocok) {
-                        kartu.style.display = '';
                         jumlahTampil++;
-                    } else {
-                        kartu.style.display = 'none';
                     }
                 });
 
                 kosong.hidden = jumlahTampil > 0;
 
                 baris.querySelectorAll('button').forEach(function (tombol) {
-                    if (tombol.getAttribute('data-filter') === nilai) {
-                        tombol.className = 'tombol tombol_utama';
-                    } else {
-                        tombol.className = 'tombol tombol_garis';
-                    }
+                    tombol.setAttribute('aria-pressed', tombol.getAttribute('data-filter') === nilai ? 'true' : 'false');
                 });
             }
 
@@ -161,7 +159,7 @@
         });
     }
 
-    // Navbar halaman utama menjadi transparan saat di-scroll
+    // Navbar mendapat garis pemisah saat halaman di-scroll
     function aturNavbarGulir() {
         var navbar = document.querySelector('.navbar');
 

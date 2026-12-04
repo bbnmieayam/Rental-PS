@@ -10,7 +10,12 @@ function tampilkan_pesan() {
     if (isset($_SESSION['pesan_teks'])) {
         $jenis = htmlspecialchars($_SESSION['pesan_jenis']);
         $teks  = htmlspecialchars($_SESSION['pesan_teks']);
-        echo "<div class='notifikasi notifikasi_$jenis'>$teks</div>";
+        if ($jenis == 'gagal') {
+            $peran_aria = 'alert';
+        } else {
+            $peran_aria = 'status';
+        }
+        echo "<div class='notifikasi notifikasi_$jenis' role='$peran_aria'>$teks</div>";
         unset($_SESSION['pesan_jenis']);
         unset($_SESSION['pesan_teks']);
     }
@@ -44,6 +49,13 @@ function kelas_menu($awalan) {
     global $halaman;
     if (strpos($halaman, $awalan) === 0) {
         return 'aktif';
+    }
+    return '';
+}
+
+function aria_menu($awalan) {
+    if (kelas_menu($awalan) == 'aktif') {
+        return 'aria-current="page"';
     }
     return '';
 }
